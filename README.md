@@ -19,7 +19,7 @@ Website der Convention **Octo'Con** (Cosplay, Pen & Paper, Gaming, Trading Card 
 | `Models/` | View-Modelle (`EventInfo`, `Faq`, `Impressum`, `TicketshopPageModel`) |
 | `Data/SiteContent.cs` | Alle redaktionellen Inhalte an einer Stelle (Event, Ticketshop, FAQ, Impressum) |
 | `Views/` | Razor-Views, gemeinsames Layout in `Views/Shared/_Layout.cshtml` |
-| `wwwroot/` | Statische Dateien: CSS, JS, Bilder (`img/`), Bibliotheken (`lib/`) |
+| `wwwroot/` | Statische Dateien: CSS (`css/site.css`, `css/fonts.css`), JS, Schriften (`fonts/`), Bilder (`img/`), Bibliotheken (`lib/`) |
 
 Wichtige Punkte:
 
@@ -57,6 +57,7 @@ Bei lokalen Änderungen oder Konflikten erst klären, dann ziehen. Nichts verwer
 - Nächste Ausgabe: **21.08.2027**, Stadthalle Rheine, 11–19 Uhr (bestätigt)
 - Ticketshop deaktiviert („Der Vorverkauf startet in Kürze“)
 - Sicherheits-Header: CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy
+- Schriften (Baloo 2, Poppins) selbst gehostet unter `wwwroot/fonts` (OFL-Lizenz liegt bei), keine Anfragen an Google
 - Bilder optimiert (Hero-Hintergrund 4,8 MB → 21 KB, Banner 3,9 MB → 76 KB, Maskottchen je ~350 KB → ~40 KB)
 
 ## Entscheidungen
@@ -66,7 +67,6 @@ Bei lokalen Änderungen oder Konflikten erst klären, dann ziehen. Nichts verwer
 
 ## Offene Aufgaben
 
-- [ ] Google Fonts (Baloo 2, Poppins) selbst hosten. Danach Google-Fonts-Abschnitt aus der Datenschutzerklärung und die Google-Hosts aus der CSP entfernen.
 - [ ] Datenschutzerklärung juristisch prüfen lassen, AV-Vertrag (DPA) mit Cloudflare abschließen. Klären, ob Cloudflare nur Proxy/CDN vor einem eigenen Server ist (dann diesen Server ebenfalls aufnehmen).
 - [ ] Ungenutzte Maskottchen-PNGs (`tako-cosplay`, `-gaming`, `-kunst`, `-pen-paper`, `-retro`) bei Bedarf ebenfalls als WebP umwandeln
 - [ ] Eigener Ticketshop (Kategorien, Kontingente, Checkout, Stripe/PayPal, PDF-Tickets mit QR, Einlass-Scanner)

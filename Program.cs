@@ -17,15 +17,15 @@ app.UseHttpsRedirection();
 
 // Sicherheits-Header für alle Antworten. Die CSP erlaubt nur eigene Ressourcen;
 // Inline-Styles werden in einigen Views genutzt, daher 'unsafe-inline' nur für style-src.
-// Google Fonts ist (noch) extern eingebunden und deshalb explizit freigegeben.
+// Schriften werden selbst gehostet (wwwroot/fonts), daher keine externen Hosts.
 var connectSrc = app.Environment.IsDevelopment()
     ? "'self' ws: wss:" // Browser-Refresh/Hot Reload im Development
     : "'self'";
 var contentSecurityPolicy = string.Join("; ",
     "default-src 'self'",
     "script-src 'self'",
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "font-src 'self' https://fonts.gstatic.com",
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self'",
     "img-src 'self' data:",
     $"connect-src {connectSrc}",
     "object-src 'none'",
