@@ -3,6 +3,11 @@ namespace OctoCon.Web.Models;
 public class FaqItem
 {
     public string Question { get; set; } = string.Empty;
+    /// <summary>
+    /// Antwort als HTML. Wird ungefiltert mit Html.Raw ausgegeben – nur vertrauenswürdige,
+    /// redaktionell gepflegte Inhalte verwenden. Sobald Inhalte über ein CMS oder von
+    /// Dritten kommen, muss vor der Ausgabe ein HTML-Sanitizer eingesetzt werden.
+    /// </summary>
     public string AnswerHtml { get; set; } = string.Empty;
 }
 
@@ -15,6 +20,11 @@ public class FaqCategory
 public class FaqRule
 {
     public string IconKey { get; set; } = string.Empty;
+    /// <summary>
+    /// Regeltext als HTML. Wird ungefiltert mit Html.Raw ausgegeben – nur vertrauenswürdige,
+    /// redaktionell gepflegte Inhalte verwenden. Sobald Inhalte über ein CMS oder von
+    /// Dritten kommen, muss vor der Ausgabe ein HTML-Sanitizer eingesetzt werden.
+    /// </summary>
     public string TextHtml { get; set; } = string.Empty;
 }
 
