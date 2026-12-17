@@ -10,7 +10,7 @@
     <meta name="description" content="Octo'Con – die Convention für alle, die nerdige Themen lieben. Cosplay, Anime, Gaming, Pen &amp; Paper, Trading Card Games und mehr in der Stadthalle Rheine." />
     <meta property="og:title" content="Octo'Con · The Space For Everyone" />
     <meta property="og:description" content="Die Convention für alle, die nerdige Themen lieben – in der Stadthalle Rheine." />
-    <meta property="og:image" content="@Url.Content("~/img/banner.png")" />
+    <meta property="og:image" content="@($"{Context.Request.Scheme}://{Context.Request.Host}{Url.Content("~/img/banner.jpg")}")" />
     <link rel="icon" type="image/png" href="~/img/logo/signet-navy.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

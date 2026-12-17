@@ -280,7 +280,7 @@ img, svg {
   background-image:
     linear-gradient(to bottom, transparent 70%, var(--navy-950) 100%),
     linear-gradient(175deg, rgba(25, 35, 63, 0.1) 0%, rgba(25, 35, 63, 0.3) 100%),
-    url("/img/backgrounds/hero-bg.png");
+    url("/img/backgrounds/hero-bg.webp");
   background-size: cover, cover, cover;
   background-position: top center, top center, top center;
   background-repeat: no-repeat;
