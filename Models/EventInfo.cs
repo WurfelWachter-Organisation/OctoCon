@@ -12,6 +12,7 @@ public class EventInfo
     public string InstagramHandle { get; set; } = string.Empty;
     public string InstagramUrl { get; set; } = string.Empty;
     public IReadOnlyList<TopicItem> Topics { get; set; } = Array.Empty<TopicItem>();
+    public IReadOnlyList<GalleryImage> Gallery { get; set; } = Array.Empty<GalleryImage>();
 
     public string DateDisplay => Date.ToString("dd.MM.yyyy");
 
@@ -35,4 +36,18 @@ public class TopicItem
 {
     public string Name { get; set; } = string.Empty;
     public string CloudColor { get; set; } = "lila";
+}
+
+/// <summary>Ein Foto der Impressionen-Galerie auf der Startseite.</summary>
+public class GalleryImage
+{
+    /// <summary>Dateiname ohne Endung unter wwwroot/img/galerie (es gibt jeweils NAME.webp und NAME-klein.webp).</summary>
+    public string FileName { get; set; } = string.Empty;
+    public string Alt { get; set; } = string.Empty;
+    public string Caption { get; set; } = string.Empty;
+    public string Photographer { get; set; } = string.Empty;
+    /// <summary>Hochformat-Fotos belegen in der Galerie zwei Zeilen.</summary>
+    public bool Portrait { get; set; }
+    /// <summary>Querformat-Fotos, die in der Galerie zwei Spalten belegen (füllt das Raster lückenlos).</summary>
+    public bool Wide { get; set; }
 }

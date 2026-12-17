@@ -286,6 +286,35 @@ img, svg {
   background-repeat: no-repeat;
 }
 
+/* Drohnen-Loop der Octo'Con 2026 hinter dem Hero (stumm, ohne Ton) */
+.hero-panel.has-video {
+  background: var(--navy-950);
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.hero-panel.has-video::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to bottom, transparent 65%, var(--navy-950) 100%),
+    linear-gradient(175deg, rgba(25, 35, 63, 0.65) 0%, rgba(84, 46, 145, 0.55) 55%, rgba(25, 35, 63, 0.7) 100%);
+  pointer-events: none;
+}
+
+.hero-panel.has-video .sparkle {
+  z-index: 2;
+}
+
 .hero-panel .sparkle {
   position: absolute;
   opacity: 0.6;
@@ -636,41 +665,138 @@ img, svg {
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-auto-rows: 220px;
+  grid-auto-flow: dense;
+  gap: 16px;
 }
 
 @media (max-width: 700px) {
   .gallery-grid {
     grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 150px;
+    gap: 10px;
   }
 }
 
-.gallery-tile {
-  aspect-ratio: 4 / 3;
+.gallery-item {
+  position: relative;
+  display: block;
+  overflow: hidden;
   border-radius: var(--radius-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(255, 255, 255, 0.9);
-  font-family: var(--font-heading);
-  font-weight: 600;
-  text-align: center;
-  padding: 1rem;
   box-shadow: var(--shadow-soft);
+  background: linear-gradient(135deg, var(--purple-500), var(--coral-500));
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.gallery-tile:hover {
-  transform: translateY(-6px) scale(1.02);
+.gallery-item.is-portrait {
+  grid-row: span 2;
+}
+
+.gallery-item.is-wide {
+  grid-column: span 2;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover,
+.gallery-item:focus-visible {
+  transform: translateY(-4px);
   box-shadow: 0 22px 40px rgba(25, 35, 63, 0.28);
 }
 
-.gallery-tile.tone-1 { background: linear-gradient(135deg, var(--purple-500), var(--coral-500)); }
-.gallery-tile.tone-2 { background: linear-gradient(135deg, var(--coral-500), var(--purple-600)); }
-.gallery-tile.tone-3 { background: linear-gradient(135deg, var(--blue-600), var(--purple-500)); }
-.gallery-tile.tone-4 { background: linear-gradient(135deg, var(--pink-500), var(--purple-600)); }
-.gallery-tile.tone-5 { background: linear-gradient(135deg, var(--yellow-500), var(--coral-500)); }
-.gallery-tile.tone-6 { background: linear-gradient(135deg, var(--purple-700), var(--blue-600)); }
+.gallery-item:hover img,
+.gallery-item:focus-visible img {
+  transform: scale(1.04);
+}
+
+.gallery-item:focus-visible {
+  outline: 3px solid var(--purple-600);
+  outline-offset: 3px;
+}
+
+.gallery-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 14px 10px;
+  background: linear-gradient(to top, rgba(25, 35, 63, 0.75), transparent);
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Lightbox (natives <dialog>) */
+
+.lightbox {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: 100vw;
+  max-height: 100vh;
+  width: 100vw;
+  height: 100vh;
+}
+
+.lightbox::backdrop {
+  background: rgba(14, 20, 38, 0.92);
+}
+
+.lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox figure {
+  margin: 0;
+  text-align: center;
+}
+
+.lightbox img {
+  max-width: 90vw;
+  max-height: 82vh;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox figcaption {
+  margin-top: 0.75rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.95rem;
+}
+
+.lightbox-close,
+.lightbox-nav {
+  position: absolute;
+  border: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover,
+.lightbox-close:focus-visible,
+.lightbox-nav:focus-visible {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.lightbox-close { top: 16px; right: 16px; }
+.lightbox-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 16px; top: 50%; transform: translateY(-50%); }
 
 .gallery-credit {
   text-align: center;

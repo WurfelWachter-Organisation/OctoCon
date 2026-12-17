@@ -3,7 +3,10 @@
     ViewData["Title"] = "Startseite";
 }
 
-<section class="hero-panel with-photo-bg">
+<section class="hero-panel with-photo-bg has-video">
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="~/img/backgrounds/hero-drohne-poster.webp" aria-hidden="true">
+        <source src="~/video/hero-drohne.mp4" type="video/mp4" />
+    </video>
     <svg class="sparkle" style="top:14%;left:8%;width:24px;" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg>
     <svg class="sparkle" style="top:60%;left:5%;width:16px;" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg>
     <svg class="sparkle" style="top:20%;right:9%;width:20px;" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg>
@@ -102,16 +105,27 @@
         <h2>Neugierig geworden?</h2>
         <p class="section-lead">Hier ein paar Eindrücke aus dem letzten Jahr für einen kleinen Vorgeschmack und die extra Portion Vorfreude!</p>
 
-        <div class="gallery-grid">
-            <div class="gallery-tile tone-1">Cosplay Village</div>
-            <div class="gallery-tile tone-2">Pen &amp; Paper Runden</div>
-            <div class="gallery-tile tone-3">Trading Card Games</div>
-            <div class="gallery-tile tone-4">Artist Alley</div>
-            <div class="gallery-tile tone-5">Bühnenprogramm</div>
-            <div class="gallery-tile tone-6">Gaming Area</div>
+        <div class="gallery-grid" data-gallery>
+            @foreach (var photo in Model.Gallery)
+            {
+                <a class="gallery-item@(photo.Portrait ? " is-portrait" : "")@(photo.Wide ? " is-wide" : "")" href="~/img/galerie/@(photo.FileName).webp" data-caption="@photo.Caption &middot; Foto: @photo.Photographer">
+                    <img src="~/img/galerie/@(photo.FileName)-klein.webp" alt="@photo.Alt" loading="lazy" decoding="async" />
+                    <span class="gallery-caption">@photo.Caption</span>
+                </a>
+            }
         </div>
 
-        <p class="gallery-credit">Fotos von sanji.photography &amp; Minja 💜</p>
+        <p class="gallery-credit">Fotos der Octo&rsquo;Con 2026 von @string.Join(", ", Model.Gallery.Select(g => g.Photographer).Distinct()) 💜</p>
+
+        <dialog class="lightbox" aria-label="Foto in groß">
+            <button type="button" class="lightbox-close" aria-label="Schließen">&times;</button>
+            <button type="button" class="lightbox-nav lightbox-prev" aria-label="Vorheriges Foto">&#8249;</button>
+            <figure>
+                <img src="" alt="" />
+                <figcaption></figcaption>
+            </figure>
+            <button type="button" class="lightbox-nav lightbox-next" aria-label="Nächstes Foto">&#8250;</button>
+        </dialog>
     </div>
 </section>
 

@@ -31,8 +31,31 @@ public static class SiteContent
             new() { Name = "Technik", CloudColor = "dunkelblau" },
             new() { Name = "Kunst", CloudColor = "lila" },
             new() { Name = "Shops", CloudColor = "gelb" }
+        },
+        // Fotos der Octo'Con 2026. Nutzung mit den Fotografen abgestimmt (12/2026).
+        Gallery = new List<GalleryImage>
+        {
+            new() { FileName = "vorplatz", Caption = "Vorplatz", Photographer = Photographers.NiklasKobe, Wide = true, Alt = "Besucherinnen und Besucher in Cosplay vor der Stadthalle Rheine" },
+            new() { FileName = "cosplay-fee", Caption = "Cosplay", Photographer = Photographers.EricsMarkus, Portrait = true, Alt = "Cosplayerin als Fee mit Flügeln und Blumenkorb vor einer Fotowand" },
+            new() { FileName = "pen-paper", Caption = "Pen & Paper", Photographer = Photographers.NiklasKobe, Alt = "Pen-and-Paper-Runde an einem Spieltisch" },
+            new() { FileName = "tcg", Caption = "Trading Card Games", Photographer = Photographers.NiklasKobe, Portrait = true, Alt = "Spielende an einem langen Tisch beim Trading Card Game" },
+            new() { FileName = "cosplay-gruppe", Caption = "Cosplay-Treffen", Photographer = Photographers.NiklasKobe, Alt = "Gruppe von Cosplayerinnen und Cosplayern vor einer Blumenwand" },
+            new() { FileName = "buehne", Caption = "Bühnenprogramm", Photographer = Photographers.NiklasKobe, Alt = "Publikum vor der Bühne beim Cosplay-Auftritt" },
+            new() { FileName = "gaming", Caption = "Gaming", Photographer = Photographers.NiklasKobe, Portrait = true, Alt = "Besucher spielt an einem Gaming-Bildschirm" },
+            new() { FileName = "artist-alley", Caption = "Artist Alley", Photographer = Photographers.NiklasKobe, Alt = "Stand in der Artist Alley mit Prints und Figuren" },
+            new() { FileName = "cosplay-ritter", Caption = "Cosplay", Photographer = Photographers.EricsMarkus, Alt = "Zwei Cosplayer in Ritter- und Rüstungskostümen" },
+            new() { FileName = "shops", Caption = "Shops", Photographer = Photographers.NiklasKobe, Portrait = true, Alt = "Auslage mit bunten Würfelsets an einem Händlerstand" },
+            new() { FileName = "haendlerhalle", Caption = "Händlerbereich", Photographer = Photographers.Sanji, Portrait = true, Alt = "Gut besuchter Händlerbereich in der Stadthalle" },
+            new() { FileName = "team", Caption = "Das Team", Photographer = Photographers.Sanji, Alt = "Gruppenfoto des Octo'Con-Teams vor der Stadthalle" }
         }
     };
+
+    private static class Photographers
+    {
+        public const string EricsMarkus = "ericsmarkus";
+        public const string NiklasKobe = "Niklas Kobe";
+        public const string Sanji = "Sanji Photography";
+    }
 
     public static TicketshopPageModel Ticketshop => new()
     {

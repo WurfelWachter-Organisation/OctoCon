@@ -69,3 +69,77 @@ document.addEventListener("DOMContentLoaded", function () {
     observer.observe(el);
   });
 });
+
+// Hero-Video: bei "Bewegung reduzieren" anhalten (Poster bleibt sichtbar)
+document.addEventListener("DOMContentLoaded", function () {
+  var video = document.querySelector(".hero-video");
+  if (!video || !window.matchMedia) return;
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function apply() {
+    if (reduce.matches) {
+      video.pause();
+      video.removeAttribute("autoplay");
+    } else {
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+  }
+
+  apply();
+  if (reduce.addEventListener) reduce.addEventListener("change", apply);
+});
+
+// Galerie-Lightbox mit nativem <dialog>; ohne JS öffnen die Links das Foto direkt
+document.addEventListener("DOMContentLoaded", function () {
+  var grid = document.querySelector("[data-gallery]");
+  var dialog = document.querySelector(".lightbox");
+  if (!grid || !dialog || typeof dialog.showModal !== "function") return;
+
+  var items = Array.prototype.slice.call(grid.querySelectorAll(".gallery-item"));
+  var img = dialog.querySelector("img");
+  var caption = dialog.querySelector("figcaption");
+  var current = 0;
+
+  function show(index) {
+    current = (index + items.length) % items.length;
+    var item = items[current];
+    var thumb = item.querySelector("img");
+    img.src = item.getAttribute("href");
+    img.alt = thumb ? thumb.alt : "";
+    caption.textContent = item.getAttribute("data-caption") || "";
+  }
+
+  items.forEach(function (item, index) {
+    item.addEventListener("click", function (e) {
+      e.preventDefault();
+      show(index);
+      dialog.showModal();
+    });
+  });
+
+  dialog.querySelector(".lightbox-close").addEventListener("click", function () {
+    dialog.close();
+  });
+  dialog.querySelector(".lightbox-prev").addEventListener("click", function () {
+    show(current - 1);
+  });
+  dialog.querySelector(".lightbox-next").addEventListener("click", function () {
+    show(current + 1);
+  });
+
+  // Klick auf den abgedunkelten Hintergrund schließt
+  dialog.addEventListener("click", function (e) {
+    if (e.target === dialog) dialog.close();
+  });
+
+  dialog.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
+
+  dialog.addEventListener("close", function () {
+    if (items[current]) items[current].focus();
+  });
+});

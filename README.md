@@ -26,6 +26,8 @@ Wichtige Punkte:
 - **Eventdatum** wird nur in `SiteContent.Event.Date` gepflegt. `EventInfo.IsPast` (Zeitzone Europe/Berlin) schaltet Startseite, Ticketshop-Status und FAQ-Antwort automatisch auf „Nächster Termin folgt“ um, sobald der Termin vorbei ist.
 - **HTML-Felder** (`FaqItem.AnswerHtml`, `FaqRule.TextHtml`) werden mit `Html.Raw` ausgegeben. Sie dürfen nur redaktionelle Inhalte enthalten. Für ein CMS ist ein HTML-Sanitizer Pflicht.
 - **Bilder**: Fotos und Maskottchen liegen als WebP vor, `banner.jpg` dient als `og:image`. Die PNG-Originale sind über die Git-Historie verfügbar (Commit `15e3314`).
+- **Galerie**: Fotos der Octo'Con 2026 in `wwwroot/img/galerie/` (je `NAME.webp` mit max. 1600 px für die Lightbox und `NAME-klein.webp` mit max. 720 px fürs Raster). Gepflegt in `SiteContent.Event.Gallery` mit Alt-Text, Bildunterschrift und Fotograf:in; `Portrait`/`Wide` steuern die Kachelgröße (Raster lückenlos halten: Summe der Zellen durch 3 teilbar). Originale liegen im Google-Drive-Ordner „OctoCon_2026“ (ericsmarkus, Niklas Kobe, Sanji Photography), nicht im Repo.
+- **Hero-Video**: `wwwroot/video/hero-drohne.mp4` (Drohnenclip, 1280 px, 24 fps, ohne Ton, vor- und rückwärts als Loop, ca. 2 MB, selbst gehostet). Bei „Bewegung reduzieren“ hält `site.js` das Video an, dann ist nur das Poster sichtbar. Große Rohvideos nicht ins Repo legen.
 
 ## Einrichtung
 
@@ -59,6 +61,8 @@ Bei lokalen Änderungen oder Konflikten erst klären, dann ziehen. Nichts verwer
 - Sicherheits-Header: CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy
 - Schriften (Baloo 2, Poppins) selbst gehostet unter `wwwroot/fonts` (OFL-Lizenz liegt bei), keine Anfragen an Google
 - Bilder optimiert (Hero-Hintergrund 4,8 MB → 21 KB, Banner 3,9 MB → 76 KB, Maskottchen je ~350 KB → ~40 KB)
+- Startseite: Galerie mit 12 echten Fotos der Octo'Con 2026 samt Lightbox, Drohnen-Loop im Hero
+- Impressum: Kooperationspartner ist die Stadthalle Rheine (Heckhuis Event & Betriebs GmbH), Designteam Jenny und Katja
 
 ## Entscheidungen
 
@@ -73,5 +77,4 @@ Bei lokalen Änderungen oder Konflikten erst klären, dann ziehen. Nichts verwer
 - [ ] Datenbank und CMS/Adminbereich mit Rollen und Rechten
 - [ ] Veranstaltungsprogramm, Aussteller-/Künstler-/Gästeverzeichnis, interaktiver Hallenplan
 - [ ] Bewerbungsformulare
-- [ ] Galerie mit echten Fotos statt Platzhalter-Kacheln
 - [ ] Automatisierte Tests und CI (Build, Tests bei jedem Push)
