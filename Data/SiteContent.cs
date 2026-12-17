@@ -54,7 +54,7 @@ public static class SiteContent
             new() { FileName = "cosplay-ritter", Caption = "Cosplay", Photographer = Photographers.EricsMarkus, Alt = "Zwei Cosplayer in Ritter- und Rüstungskostümen" },
             new() { FileName = "shops", Caption = "Shops", Photographer = Photographers.NiklasKobe, Portrait = true, Alt = "Auslage mit bunten Würfelsets an einem Händlerstand" },
             new() { FileName = "haendlerhalle", Caption = "Händlerbereich", Photographer = Photographers.Sanji, Portrait = true, Alt = "Gut besuchter Händlerbereich in der Stadthalle" },
-            new() { FileName = "team", Caption = "Das Team", Photographer = Photographers.Sanji, Alt = "Gruppenfoto des Octo'Con-Teams vor der Stadthalle" }
+            new() { FileName = "team", Caption = "Team WürfelWächter mit Stammzuschauern", Photographer = Photographers.Sanji, Alt = "Gruppenfoto von Team WürfelWächter mit Stammzuschauern vor der Stadthalle" }
         }
     };
 
