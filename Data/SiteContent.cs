@@ -14,7 +14,7 @@ public static class SiteContent
     {
         Name = "Octo'Con",
         Claim = "The Space For Everyone",
-        Date = new DateOnly(2026, 7, 18),
+        Date = new DateOnly(2027, 8, 21),
         Location = "Stadthalle Rheine",
         TimeRange = "von 11 bis 19 Uhr",
         ContactEmail = "octocon@wuerfelwaechter.de",
@@ -39,7 +39,7 @@ public static class SiteContent
         TicketsAvailable = false,
         StatusMessage = Event.IsPast
             ? $"Die {Event.Name} {Event.Edition} ist vorbei. Tickets für die nächste Ausgabe gibt es hier, sobald der Vorverkauf startet."
-            : "Der Ticketverkauf ist aktuell noch nicht gestartet. Infos zum Vorverkauf gibt es zuerst auf Instagram.",
+            : "Der Vorverkauf startet in Kürze. Infos zum Ticketstart gibt es zuerst auf Instagram.",
         TicketProviderUrl = null,
         TicketProviderName = "Ticket Tailor"
     };
