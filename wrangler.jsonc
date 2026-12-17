@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Muss mit dem Namen des Workers im Cloudflare-Dashboard übereinstimmen
+  "name": "octocon",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "build": {
+    // Rendert die ASP.NET-Core-Seiten als statisches HTML nach dist/
+    "command": "bash scripts/build-static.sh"
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "observability": {
+    "enabled": false
+  }
+}

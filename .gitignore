@@ -364,3 +364,9 @@ FodyWeavers.xsd
 # Server-Konfiguration für den Docker-Betrieb (enthält ggf. Secrets)
 deploy/.env
 *.pem
+
+# Statischer Build für Cloudflare
+dist/
+.build/
+node_modules/
+.wrangler/

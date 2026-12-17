@@ -8,7 +8,7 @@ Website der Convention **Octo'Con** (Cosplay, Pen & Paper, Gaming, Trading Card 
 - Razor Views, Bootstrap 5 und jQuery (lokal unter `wwwroot/lib`)
 - Eigenes Corporate Design in `wwwroot/css/site.css`
 - Noch keine Datenbank, Inhalte werden im Code gepflegt
-- Betrieb als Docker-Container auf einem eigenen Linux-Server (EU), Cloudflare davor für DNS, CDN und Schutz
+- Hosting auf Cloudflare Workers als statische Seite: Die Razor-Seiten werden beim Deploy zu HTML gerendert (`scripts/build-static.sh`). Docker-Betrieb auf eigenem Server ist als Option vorbereitet.
 
 ## Architektur
 
@@ -19,6 +19,7 @@ Website der Convention **Octo'Con** (Cosplay, Pen & Paper, Gaming, Trading Card 
 | `Models/` | View-Modelle (`EventInfo`, `Faq`, `Impressum`, `TicketshopPageModel`) |
 | `Data/SiteContent.cs` | Alle redaktionellen Inhalte an einer Stelle (Event, Ticketshop, FAQ, Impressum) |
 | `Views/` | Razor-Views, gemeinsames Layout in `Views/Shared/_Layout.cshtml` |
+| `wrangler.jsonc`, `scripts/build-static.sh`, `worker/` | Cloudflare-Deploy: statischer Build nach `dist/`, Sicherheits-Header über `dist/_headers` |
 | `Dockerfile`, `deploy/` | Container-Build, Docker Compose mit Caddy als HTTPS-Proxy, Beispiel-Konfiguration |
 | `wwwroot/` | Statische Dateien: CSS (`css/site.css`, `css/fonts.css`), JS, Schriften (`fonts/`), Bilder (`img/`), Bibliotheken (`lib/`) |
 
@@ -42,9 +43,31 @@ dotnet run --launch-profile https
 - HTTP: http://localhost:5292
 - HTTPS: https://localhost:7212 (Entwicklungszertifikat ggf. mit `dotnet dev-certs https --trust` einrichten)
 
-## Deployment (Produktion)
+## Deployment (Produktion, Cloudflare)
 
-Die Seite ist eine ASP.NET-Core-App und braucht einen Server mit .NET-Laufzeit. Cloudflare Workers/Pages können sie **nicht** ausführen (`npx wrangler deploy` scheitert mit „Could not detect a directory containing static files“). Cloudflare bleibt nur als DNS, CDN und Schutz davor.
+Cloudflare Workers kann keine .NET-App ausführen. Deshalb rendert `scripts/build-static.sh` alle Seiten vorab zu statischem HTML:
+
+1. installiert bei Bedarf das .NET 10 SDK (im Cloudflare-Build ist keins vorhanden),
+2. veröffentlicht die App, startet sie kurz lokal und speichert `/`, `/ticketshop`, `/faq`, `/impressum`, `/datenschutz` und die 404-Seite als HTML in `dist/`,
+3. kopiert `wwwroot` dazu, prüft, dass jeder lokale Link eine Datei hat, und schreibt `_headers` (CSP, HSTS usw. wie in `Program.cs`) und `_redirects`.
+
+`npx wrangler deploy` führt das Skript über `build.command` in `wrangler.jsonc` automatisch aus und lädt `dist/` hoch. Ein Push auf `master` löst über Cloudflare Workers Builds den Deploy aus.
+
+Einstellungen im Cloudflare-Dashboard (*Workers & Pages* → Projekt → *Settings* → *Build*):
+
+- Build command: leer lassen
+- Deploy command: `npx wrangler deploy`
+- Der Worker-Name im Dashboard muss mit `name` in `wrangler.jsonc` übereinstimmen (aktuell `octocon`)
+
+Lokal testen: `bash scripts/build-static.sh` (Git Bash), danach liegt die fertige Seite in `dist/`.
+
+Wichtig bei statischem Hosting:
+
+- Inhalte, die vom Datum abhängen (`EventInfo.IsPast`), werden beim Build festgelegt. Nach dem Eventtag einmal neu deployen (*Deployments* → *Retry* oder leerer Commit).
+- Neue Seiten müssen in `PAGES` im Skript eingetragen werden.
+- Ticketshop, Formulare und Adminbereich brauchen später eine Server-Komponente (z. B. Workers-Funktionen oder der Docker-Betrieb unten).
+
+## Deployment (Option: eigener Server mit Docker)
 
 Aufbau: Browser → Cloudflare (Proxy) → Server: Caddy (Port 443, Cloudflare-Origin-Zertifikat) → App-Container (Port 8080, nicht öffentlich).
 
@@ -93,13 +116,13 @@ Bei lokalen Änderungen oder Konflikten erst klären, dann ziehen. Nichts verwer
 ## Entscheidungen
 
 - **17.12.2026:** Das Projekt bleibt bei ASP.NET Core MVC (.NET). Kein Neustart mit Next.js.
-- **17.12.2026:** Betrieb auf eigenem .NET-fähigem Server (Docker), Cloudflare nur davor (DNS/CDN/Schutz). Anbieter noch offen.
+- **17.12.2026:** Hosting bleibt bei Cloudflare. Die Seiten werden beim Deploy statisch gerendert. Docker-Setup für einen eigenen Server bleibt als Option im Repo.
 - Eventabhängige Texte werden aus `EventInfo` abgeleitet statt fest codiert.
 
 ## Offene Aufgaben
 
-- [ ] Hosting-Anbieter festlegen und Server einrichten (siehe Deployment), danach Datenschutzerklärung um den Hoster ergänzen (Cloudflare nur noch als CDN/Proxy) und AV-Verträge mit Hoster und Cloudflare abschließen. Datenschutzerklärung juristisch prüfen lassen.
-- [ ] Cloudflare-Workers-Projekt mit `npx wrangler deploy` löschen bzw. vom Repo trennen
+- [ ] Datenschutzerklärung juristisch prüfen lassen, AV-Vertrag (DPA) mit Cloudflare abschließen
+- [ ] Für Ticketshop/Formulare eine Server-Komponente wählen (Cloudflare Workers mit Datenbank oder eigener Server)
 - [ ] Ungenutzte Maskottchen-PNGs (`tako-cosplay`, `-gaming`, `-kunst`, `-pen-paper`, `-retro`) bei Bedarf ebenfalls als WebP umwandeln
 - [ ] Eigener Ticketshop als Cloudflare Worker (TypeScript). Plan und offene Entscheidungen: [docs/ticketshop-plan.md](docs/ticketshop-plan.md). Umsetzung zurückgestellt (17.12.2026).
 - [ ] Datenbank und CMS/Adminbereich mit Rollen und Rechten

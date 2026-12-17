@@ -7,8 +7,9 @@ namespace OctoCon.Web.Controllers;
 
 public class HomeController : Controller
 {
-    [Route("/")]
-    [Route("/startseite")]
+    // Order sorgt dafür, dass Links auf die Startseite als "/" erzeugt werden
+    [Route("/", Order = 0)]
+    [Route("/startseite", Order = 1)]
     public IActionResult Index()
     {
         return View(SiteContent.Event);
@@ -40,6 +41,13 @@ public class HomeController : Controller
     {
         ViewData["Event"] = SiteContent.Event;
         return View(SiteContent.Impressum);
+    }
+
+    [Route("/404")]
+    public IActionResult SeiteNichtGefunden()
+    {
+        Response.StatusCode = StatusCodes.Status404NotFound;
+        return View("NotFound");
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

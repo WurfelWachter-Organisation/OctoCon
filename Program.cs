@@ -13,6 +13,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+app.UseStatusCodePagesWithReExecute("/404");
 app.UseHttpsRedirection();
 
 // Sicherheits-Header für alle Antworten. Die CSP erlaubt nur eigene Ressourcen;

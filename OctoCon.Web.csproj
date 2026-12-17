@@ -4,6 +4,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Ausgaben des statischen Builds (scripts/build-static.sh) nicht ins Projekt aufnehmen -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);dist/**;.build/**;node_modules/**;.wrangler/**</DefaultItemExcludes>
   </PropertyGroup>
 
 </Project>
