@@ -1,0 +1,77 @@
+# Octo'Con – The Space for Everyone
+
+Website der Convention **Octo'Con** (Cosplay, Pen & Paper, Gaming, Trading Card Games, Anime & Manga, Technik, Kunst und Shops) in der Stadthalle Rheine. Sie ersetzt die bisherige Google-Sites-Seite und soll schrittweise zu einer Plattform mit eigenem Ticketshop, CMS und Adminbereich ausgebaut werden.
+
+## Stack
+
+- ASP.NET Core MVC, .NET 10 (`net10.0`), C# mit Nullable Reference Types
+- Razor Views, Bootstrap 5 und jQuery (lokal unter `wwwroot/lib`)
+- Eigenes Corporate Design in `wwwroot/css/site.css`
+- Noch keine Datenbank, Inhalte werden im Code gepflegt
+- Hosting und Auslieferung über Cloudflare
+
+## Architektur
+
+| Ordner | Inhalt |
+| --- | --- |
+| `Program.cs` | App-Start, Middleware-Pipeline, Sicherheits-Header (CSP usw.) |
+| `Controllers/HomeController.cs` | Routen `/`, `/ticketshop`, `/faq`, `/impressum`, `/datenschutz` |
+| `Models/` | View-Modelle (`EventInfo`, `Faq`, `Impressum`, `TicketshopPageModel`) |
+| `Data/SiteContent.cs` | Alle redaktionellen Inhalte an einer Stelle (Event, Ticketshop, FAQ, Impressum) |
+| `Views/` | Razor-Views, gemeinsames Layout in `Views/Shared/_Layout.cshtml` |
+| `wwwroot/` | Statische Dateien: CSS, JS, Bilder (`img/`), Bibliotheken (`lib/`) |
+
+Wichtige Punkte:
+
+- **Eventdatum** wird nur in `SiteContent.Event.Date` gepflegt. `EventInfo.IsPast` (Zeitzone Europe/Berlin) schaltet Startseite, Ticketshop-Status und FAQ-Antwort automatisch auf „Nächster Termin folgt“ um, sobald der Termin vorbei ist.
+- **HTML-Felder** (`FaqItem.AnswerHtml`, `FaqRule.TextHtml`) werden mit `Html.Raw` ausgegeben. Sie dürfen nur redaktionelle Inhalte enthalten. Für ein CMS ist ein HTML-Sanitizer Pflicht.
+- **Bilder**: Fotos und Maskottchen liegen als WebP vor, `banner.jpg` dient als `og:image`. Die PNG-Originale sind über die Git-Historie verfügbar (Commit `15e3314`).
+
+## Einrichtung
+
+Voraussetzung: .NET SDK 10 oder neuer.
+
+```powershell
+dotnet restore
+dotnet run --launch-profile https
+```
+
+- HTTP: http://localhost:5292
+- HTTPS: https://localhost:7212 (Entwicklungszertifikat ggf. mit `dotnet dev-certs https --trust` einrichten)
+
+## Arbeitsweise mit Git (Laptop und Desktop)
+
+Git ist die verbindliche Quelle für den Projektstand. Zu Beginn jeder Sitzung:
+
+```powershell
+git status
+git fetch
+git pull --ff-only
+```
+
+Bei lokalen Änderungen oder Konflikten erst klären, dann ziehen. Nichts verwerfen oder überschreiben. Nach abgeschlossenen und getesteten Schritten committen und pushen. Secrets, API-Schlüssel und Kundendaten gehören nie ins Repo (später über User Secrets bzw. Umgebungsvariablen). `bin/`, `obj/` und `.vs/` sind per `.gitignore` ausgeschlossen.
+
+## Entwicklungsstand (17.12.2026)
+
+- Startseite, Ticketshop-Hinweisseite, FAQ, Impressum, Datenschutz
+- Nächste Ausgabe: **21.08.2027**, Stadthalle Rheine, 11–19 Uhr (bestätigt)
+- Ticketshop deaktiviert („Der Vorverkauf startet in Kürze“)
+- Sicherheits-Header: CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy
+- Bilder optimiert (Hero-Hintergrund 4,8 MB → 21 KB, Banner 3,9 MB → 76 KB, Maskottchen je ~350 KB → ~40 KB)
+
+## Entscheidungen
+
+- **17.12.2026:** Das Projekt bleibt bei ASP.NET Core MVC (.NET). Kein Neustart mit Next.js.
+- Eventabhängige Texte werden aus `EventInfo` abgeleitet statt fest codiert.
+
+## Offene Aufgaben
+
+- [ ] Google Fonts (Baloo 2, Poppins) selbst hosten. Danach Google-Fonts-Abschnitt aus der Datenschutzerklärung und die Google-Hosts aus der CSP entfernen.
+- [ ] Datenschutzerklärung juristisch prüfen lassen, AV-Vertrag (DPA) mit Cloudflare abschließen. Klären, ob Cloudflare nur Proxy/CDN vor einem eigenen Server ist (dann diesen Server ebenfalls aufnehmen).
+- [ ] Ungenutzte Maskottchen-PNGs (`tako-cosplay`, `-gaming`, `-kunst`, `-pen-paper`, `-retro`) bei Bedarf ebenfalls als WebP umwandeln
+- [ ] Eigener Ticketshop (Kategorien, Kontingente, Checkout, Stripe/PayPal, PDF-Tickets mit QR, Einlass-Scanner)
+- [ ] Datenbank und CMS/Adminbereich mit Rollen und Rechten
+- [ ] Veranstaltungsprogramm, Aussteller-/Künstler-/Gästeverzeichnis, interaktiver Hallenplan
+- [ ] Bewerbungsformulare
+- [ ] Galerie mit echten Fotos statt Platzhalter-Kacheln
+- [ ] Automatisierte Tests und CI (Build, Tests bei jedem Push)
