@@ -12,8 +12,16 @@
     <div class="hero-inner">
         <img src="~/img/logo/logo-white.svg" alt="Octo'Con &ndash; The Space For Everyone" class="brand-logo-lg" />
         <div class="date-sticker">
-            <span class="date-sticker-date">@Model.DateDisplay</span>
-            <span class="date-sticker-loc">@Model.Location &middot; @Model.TimeRange</span>
+            @if (Model.IsPast)
+            {
+                <span class="date-sticker-date">Nächster Termin folgt</span>
+                <span class="date-sticker-loc">Danke für die @Model.Name @Model.Edition am @Model.DateDisplay &middot; @Model.Location</span>
+            }
+            else
+            {
+                <span class="date-sticker-date">@Model.DateDisplay</span>
+                <span class="date-sticker-loc">@Model.Location &middot; @Model.TimeRange</span>
+            }
         </div>
         <img src="~/img/mascot/tako-aufgeregt.webp" alt="Tako, das Octo&rsquo;Con-Maskottchen, winkt aufgeregt" class="hero-mascot mt-4" />
     </div>

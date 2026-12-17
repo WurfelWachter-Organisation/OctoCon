@@ -4,7 +4,9 @@ namespace OctoCon.Web.Data;
 
 /// <summary>
 /// Zentrale, redaktionell gepflegte Inhalte der Seite.
-/// Entspricht der inhaltlichen Struktur von octocon.wuerfelwaechter.de (Stand 08/2026).
+/// Entspricht der inhaltlichen Struktur von octocon.wuerfelwaechter.de (Stand 12/2026).
+/// Das Eventdatum wird nur in <see cref="Event"/> gepflegt; davon abhängige Texte
+/// (Startseite, Ticketshop, FAQ) werden daraus abgeleitet.
 /// </summary>
 public static class SiteContent
 {
@@ -35,7 +37,9 @@ public static class SiteContent
     public static TicketshopPageModel Ticketshop => new()
     {
         TicketsAvailable = false,
-        StatusMessage = "Diese Veranstaltung liegt in der Vergangenheit. Tickets sind aktuell nicht verfügbar.",
+        StatusMessage = Event.IsPast
+            ? $"Die {Event.Name} {Event.Edition} ist vorbei. Tickets für die nächste Ausgabe gibt es hier, sobald der Vorverkauf startet."
+            : "Der Ticketverkauf ist aktuell noch nicht gestartet. Infos zum Vorverkauf gibt es zuerst auf Instagram.",
         TicketProviderUrl = null,
         TicketProviderName = "Ticket Tailor"
     };
@@ -81,7 +85,7 @@ public static class SiteContent
                     new()
                     {
                         Question = "Wann und wo findet die Octo'Con statt?",
-                        AnswerHtml = "<p>Die Octo'Con findet am 18.07.2026 in der Stadthalle Rheine von 11 bis 19 Uhr statt.<br>Der Einlass startet direkt um 11 Uhr.</p><p>Die aktuellen Veranstaltungszeiten werden auf der offiziellen Website veröffentlicht. Kurz vor der Veranstaltung empfiehlt sich ein erneuter Blick auf die aktuellen Informationen.</p>"
+                        AnswerHtml = WhenAndWhereAnswerHtml(Event)
                     },
                     new()
                     {
@@ -201,4 +205,18 @@ public static class SiteContent
             }
         }
     };
+
+    private static string WhenAndWhereAnswerHtml(EventInfo evt)
+    {
+        var instagram = $"<a href=\"{evt.InstagramUrl}\" target=\"_blank\" rel=\"noopener\">Instagram ({evt.InstagramHandle})</a>";
+
+        if (evt.IsPast)
+        {
+            return $"<p>Die {evt.Name} {evt.Edition} fand am {evt.DateDisplay} in der {evt.Location} statt.</p>" +
+                   $"<p>Der Termin für die nächste Ausgabe steht noch nicht fest. Neuigkeiten gibt es zuerst auf {instagram}.</p>";
+        }
+
+        return $"<p>Die {evt.Name} findet am {evt.DateDisplay} in der {evt.Location} {evt.TimeRange} statt.<br>Der Einlass startet direkt zu Beginn.</p>" +
+               "<p>Die aktuellen Veranstaltungszeiten werden auf der offiziellen Website veröffentlicht. Kurz vor der Veranstaltung empfiehlt sich ein erneuter Blick auf die aktuellen Informationen.</p>";
+    }
 }

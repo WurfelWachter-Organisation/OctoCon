@@ -10,7 +10,7 @@
         <h1>Ticketshop</h1>
         @if (evt is not null)
         {
-            <p class="hero-date">@evt.DateDisplay &ndash; @evt.Location</p>
+            <p class="hero-date">@(evt.IsPast ? "Nächster Termin folgt" : $"{evt.DateDisplay} – {evt.Location}")</p>
         }
     </div>
 </section>
