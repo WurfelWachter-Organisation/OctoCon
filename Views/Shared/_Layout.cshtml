@@ -1,5 +1,8 @@
 @{
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    var siteUrl = OctoCon.Web.Data.SiteContent.SiteUrl;
+    var isIndexable = Context.Response.StatusCode == 200;
+    var canonicalUrl = siteUrl + (Context.Request.Path.Value is null or "/" ? "/" : Context.Request.Path.Value.ToLowerInvariant());
 }
 <!DOCTYPE html>
 <html lang="de">
@@ -10,7 +13,19 @@
     <meta name="description" content="Octo'Con – die Convention für alle, die nerdige Themen lieben. Cosplay, Anime, Gaming, Pen &amp; Paper, Trading Card Games und mehr in der Stadthalle Rheine." />
     <meta property="og:title" content="Octo'Con · The Space For Everyone" />
     <meta property="og:description" content="Die Convention für alle, die nerdige Themen lieben – in der Stadthalle Rheine." />
-    <meta property="og:image" content="@($"{Context.Request.Scheme}://{Context.Request.Host}{Url.Content("~/img/banner.jpg")}")" />
+    @if (isIndexable)
+    {
+        <link rel="canonical" href="@canonicalUrl" />
+        <meta property="og:url" content="@canonicalUrl" />
+    }
+    else
+    {
+        <meta name="robots" content="noindex" />
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content="Octo'Con" />
+    <meta property="og:image" content="@(siteUrl)/img/banner.jpg" />
     <link rel="icon" type="image/png" href="~/img/logo/signet-navy.png" />
     <link rel="stylesheet" href="~/css/fonts.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />

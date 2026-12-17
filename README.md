@@ -59,12 +59,14 @@ Einstellungen im Cloudflare-Dashboard (*Workers & Pages* → Projekt → *Settin
 - Deploy command: `npx wrangler deploy`
 - Der Worker-Name im Dashboard muss mit `name` in `wrangler.jsonc` übereinstimmen (aktuell `octocon`)
 
+Domain: **https://octocon-rheine.de** (kanonisch, in `SiteContent.SiteUrl` für Canonical- und OG-Tags). `octocon-rheine.de` und `www.octocon-rheine.de` sind im Worker unter *Settings → Domains & Routes* als Custom Domains eingetragen (bewusst nicht in `wrangler.jsonc`, damit ein Deploy die Dashboard-Einstellungen nicht überschreibt). `www` leitet per Redirect Rule auf die Hauptdomain weiter.
+
 Lokal testen: `bash scripts/build-static.sh` (Git Bash), danach liegt die fertige Seite in `dist/`.
 
 Wichtig bei statischem Hosting:
 
 - Inhalte, die vom Datum abhängen (`EventInfo.IsPast`), werden beim Build festgelegt. Nach dem Eventtag einmal neu deployen (*Deployments* → *Retry* oder leerer Commit).
-- Neue Seiten müssen in `PAGES` im Skript eingetragen werden.
+- Neue Seiten müssen in `PAGES` im Skript und in `wwwroot/sitemap.xml` eingetragen werden.
 - Ticketshop, Formulare und Adminbereich brauchen später eine Server-Komponente (z. B. Workers-Funktionen oder der Docker-Betrieb unten).
 
 ## Deployment (Option: eigener Server mit Docker)

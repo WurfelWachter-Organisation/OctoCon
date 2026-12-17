@@ -10,6 +10,9 @@ namespace OctoCon.Web.Data;
 /// </summary>
 public static class SiteContent
 {
+    /// <summary>Kanonische Adresse der Website (ohne Schrägstrich am Ende), z. B. für Canonical- und OG-Tags.</summary>
+    public const string SiteUrl = "https://octocon-rheine.de";
+
     public static EventInfo Event => new()
     {
         Name = "Octo'Con",
