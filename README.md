@@ -73,7 +73,7 @@ Aufbau: Browser → Cloudflare (Proxy) → Server: Caddy (Port 443, Cloudflare-O
 
 Einmalige Einrichtung auf einem Linux-Server (z. B. Ubuntu 24.04 mit Docker Engine und Compose-Plugin):
 
-1. Repo klonen: `git clone https://github.com/sankontesso/OctoCon.git && cd OctoCon`
+1. Repo klonen: `git clone https://github.com/WurfelWachter-Organisation/OctoCon.git && cd OctoCon`
 2. `cp deploy/.env.example deploy/.env` und `SITE_DOMAINS` auf die echte Domain setzen.
 3. In Cloudflare unter *SSL/TLS → Origin Server* ein Origin-Zertifikat erstellen und auf dem Server als `/etc/octocon/certs/origin.pem` und `/etc/octocon/certs/origin-key.pem` ablegen (`chmod 600` für den Schlüssel). Nie ins Repo.
 4. In Cloudflare *SSL/TLS → Overview* den Modus **Full (strict)** wählen, unter DNS einen `A`-Eintrag (und ggf. `AAAA`) für Domain und `www` auf die Server-IP setzen, **Proxied** (orange Wolke).
