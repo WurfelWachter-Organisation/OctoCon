@@ -101,7 +101,7 @@ Bei lokalen Änderungen oder Konflikten erst klären, dann ziehen. Nichts verwer
 - [ ] Hosting-Anbieter festlegen und Server einrichten (siehe Deployment), danach Datenschutzerklärung um den Hoster ergänzen (Cloudflare nur noch als CDN/Proxy) und AV-Verträge mit Hoster und Cloudflare abschließen. Datenschutzerklärung juristisch prüfen lassen.
 - [ ] Cloudflare-Workers-Projekt mit `npx wrangler deploy` löschen bzw. vom Repo trennen
 - [ ] Ungenutzte Maskottchen-PNGs (`tako-cosplay`, `-gaming`, `-kunst`, `-pen-paper`, `-retro`) bei Bedarf ebenfalls als WebP umwandeln
-- [ ] Eigener Ticketshop (Kategorien, Kontingente, Checkout, Stripe/PayPal, PDF-Tickets mit QR, Einlass-Scanner)
+- [ ] Eigener Ticketshop als Cloudflare Worker (TypeScript). Plan und offene Entscheidungen: [docs/ticketshop-plan.md](docs/ticketshop-plan.md). Umsetzung zurückgestellt (17.12.2026).
 - [ ] Datenbank und CMS/Adminbereich mit Rollen und Rechten
 - [ ] Veranstaltungsprogramm, Aussteller-/Künstler-/Gästeverzeichnis, interaktiver Hallenplan
 - [ ] Bewerbungsformulare
