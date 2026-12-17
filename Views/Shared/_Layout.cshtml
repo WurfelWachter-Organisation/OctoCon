@@ -69,6 +69,7 @@
                     <li><a asp-controller="Home" asp-action="Ticketshop">Ticketshop</a></li>
                     <li><a asp-controller="Home" asp-action="Faq">FAQ</a></li>
                     <li><a asp-controller="Home" asp-action="Impressum">Impressum</a></li>
+                    <li><a asp-controller="Home" asp-action="Datenschutz">Datenschutz</a></li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -82,7 +83,10 @@
         </div>
         <div class="footer-bottom">
             <span>&copy; @DateTime.Now.Year Dice Guardians Ibrahim, Dani &amp; Kammering, Jonas GbR</span>
-            <a asp-controller="Home" asp-action="Impressum">Impressum</a>
+            <span class="footer-legal-links">
+                <a asp-controller="Home" asp-action="Impressum">Impressum</a>
+                <a asp-controller="Home" asp-action="Datenschutz">Datenschutz</a>
+            </span>
         </div>
     </footer>
 

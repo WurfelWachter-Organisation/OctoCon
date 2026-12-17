@@ -35,6 +35,13 @@ public class HomeController : Controller
         return View(SiteContent.Impressum);
     }
 
+    [Route("/datenschutz")]
+    public IActionResult Datenschutz()
+    {
+        ViewData["Event"] = SiteContent.Event;
+        return View(SiteContent.Impressum);
+    }
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {

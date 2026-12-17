@@ -1,0 +1,66 @@
+@model OctoCon.Web.Models.ImpressumPageModel
+@{
+    ViewData["Title"] = "Datenschutz";
+    var evt = ViewData["Event"] as OctoCon.Web.Models.EventInfo;
+}
+
+<section class="hero-panel">
+    <div class="hero-page-title">
+        <img src="~/img/mascot/tako-helferlein.webp" alt="Tako hält ein Schild mit der Aufschrift Helferlein" class="hero-mascot" />
+        <h1>Datenschutz</h1>
+    </div>
+</section>
+
+<partial name="_Wave" view-data='@(new ViewDataDictionary(ViewData) { ["Top"] = "var(--blue-400)", ["Fill"] = "var(--white)" })' />
+
+<section class="section-white" style="padding-top:8px;">
+    <div class="container-narrow reveal" style="max-width:800px;">
+        <div class="card-octo legal-text">
+            <h2>Datenschutzerklärung</h2>
+            <p>Wir freuen uns über Deinen Besuch auf unserer Website. Der Schutz Deiner personenbezogenen Daten ist uns wichtig. Nachfolgend informieren wir Dich darüber, welche Daten beim Besuch dieser Website verarbeitet werden.</p>
+
+            <h3>1. Verantwortlicher</h3>
+            <p>
+                @Model.Organizer.Name<br />
+                @Model.Organizer.Address<br />
+                E-Mail: <a href="mailto:@Model.Organizer.Email">@Model.Organizer.Email</a>
+            </p>
+
+            <h3>2. Hosting und Auslieferung über Cloudflare</h3>
+            <p>Hosting und Auslieferung dieser Website erfolgen über Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. Beim Aufruf der Website werden Deine IP-Adresse und technische Daten der Anfrage (z.&nbsp;B. aufgerufene Seite, Zeitpunkt, Browser-Kennung) über die Server von Cloudflare verarbeitet, um die Website auszuliefern und vor Angriffen und Missbrauch zu schützen.</p>
+            <p>Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO; unser berechtigtes Interesse liegt in einer sicheren, schnellen und zuverlässigen Bereitstellung der Website. Eine Übermittlung in die USA erfolgt auf Grundlage des EU-US Data Privacy Framework, unter dem Cloudflare zertifiziert ist, bzw. auf Grundlage von Standardvertragsklauseln der EU-Kommission. Weitere Informationen: <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Datenschutzerklärung von Cloudflare</a>.</p>
+
+            <h3>3. Server-Logfiles</h3>
+            <p>Beim Aufruf der Website werden durch den Server technisch notwendige Zugriffsdaten in sogenannten Logfiles verarbeitet, z.&nbsp;B. IP-Adresse, Datum und Uhrzeit der Anfrage, aufgerufene Seite, übertragene Datenmenge, Statuscode, verwendeter Browser und Betriebssystem sowie die zuvor besuchte Seite (Referrer). Diese Daten dienen ausschließlich dazu, den Betrieb und die Sicherheit der Website zu gewährleisten, und werden nicht mit anderen Datenquellen zusammengeführt. Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO.</p>
+
+            <h3>4. Cookies und Tracking</h3>
+            <p>Diese Website setzt keine Cookies zu Analyse- oder Werbezwecken und verwendet keine Tracking- oder Analysedienste.</p>
+
+            <h3>5. Schriftarten (Google Fonts)</h3>
+            <p>Diese Website lädt derzeit die Schriftarten „Baloo 2“ und „Poppins“ von Google Fonts (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Dabei wird Deine IP-Adresse an Google übermittelt. Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO; unser berechtigtes Interesse liegt in einer einheitlichen Darstellung der Website. Weitere Informationen: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>
+
+            <h3>6. Links zu Instagram</h3>
+            <p>Auf unserer Website verlinken wir auf unseren Instagram-Kanal@(evt is not null ? $" ({evt.InstagramHandle})" : ""). Dabei handelt es sich um einfache Links: Es werden keine Inhalte von Instagram eingebettet und beim bloßen Besuch unserer Website keine Daten an Instagram übertragen. Erst wenn Du einen Link anklickst, wirst Du zu Instagram (Meta Platforms Ireland Limited) weitergeleitet; dort gelten dessen Datenschutzbestimmungen.</p>
+
+            <h3>7. Kontakt per E-Mail</h3>
+            <p>Wenn Du uns per E-Mail kontaktierst, verarbeiten wir Deine Angaben (z.&nbsp;B. E-Mail-Adresse, Name, Inhalt der Nachricht), um Deine Anfrage zu bearbeiten. Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO, sofern Deine Anfrage mit einem Vertrag oder vorvertraglichen Maßnahmen zusammenhängt, ansonsten Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO. Die Daten werden gelöscht, sobald sie für die Bearbeitung nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+
+            <h3>8. Deine Rechte</h3>
+            <p>Du hast im Rahmen der gesetzlichen Bestimmungen jederzeit das Recht auf:</p>
+            <ul>
+                <li>Auskunft über Deine gespeicherten Daten (Art.&nbsp;15 DSGVO)</li>
+                <li>Berichtigung unrichtiger Daten (Art.&nbsp;16 DSGVO)</li>
+                <li>Löschung (Art.&nbsp;17 DSGVO)</li>
+                <li>Einschränkung der Verarbeitung (Art.&nbsp;18 DSGVO)</li>
+                <li>Datenübertragbarkeit (Art.&nbsp;20 DSGVO)</li>
+                <li>Widerspruch gegen eine Verarbeitung auf Grundlage von Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO (Art.&nbsp;21 DSGVO)</li>
+            </ul>
+            <p>Wende Dich dazu einfach an <a href="mailto:@Model.Organizer.Email">@Model.Organizer.Email</a>.</p>
+
+            <h3>9. Beschwerderecht bei einer Aufsichtsbehörde</h3>
+            <p>Du hast das Recht, Dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Zuständig für uns ist die Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf, <a href="https://www.ldi.nrw.de" target="_blank" rel="noopener">www.ldi.nrw.de</a>.</p>
+
+            <p class="mb-0" style="font-size:0.85rem;color:var(--ink-soft);">Stand: Dezember 2026</p>
+        </div>
+    </div>
+</section>

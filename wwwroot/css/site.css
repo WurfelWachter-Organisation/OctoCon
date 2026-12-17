@@ -952,6 +952,29 @@ img, svg {
   color: var(--ink-soft);
 }
 
+/* ---------- Rechtstexte (Datenschutz) ---------- */
+
+.legal-text h2 {
+  color: var(--purple-700);
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  margin-bottom: 1rem;
+}
+
+.legal-text h3 {
+  color: var(--purple-600);
+  font-size: 1.1rem;
+  margin: 1.6rem 0 0.5rem;
+}
+
+.legal-text p,
+.legal-text li {
+  color: var(--ink-soft);
+}
+
+.legal-text ul {
+  padding-left: 1.2rem;
+}
+
 .design-team-list {
   list-style: none;
   padding: 0;
@@ -1044,6 +1067,11 @@ img, svg {
   flex-wrap: wrap;
   gap: 0.5rem;
   font-size: 0.85rem;
+}
+
+.footer-legal-links {
+  display: inline-flex;
+  gap: 1rem;
 }
 
 @media (max-width: 700px) {
