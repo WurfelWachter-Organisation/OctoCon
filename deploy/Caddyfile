@@ -1,0 +1,7 @@
+# TLS mit Cloudflare-Origin-Zertifikat (Cloudflare SSL/TLS-Modus "Full (strict)").
+# SITE_DOMAINS kommt aus deploy/.env auf dem Server, z. B. "example.de, www.example.de".
+{$SITE_DOMAINS} {
+	tls /certs/origin.pem /certs/origin-key.pem
+	encode zstd gzip
+	reverse_proxy web:8080
+}

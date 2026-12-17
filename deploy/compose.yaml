@@ -1,0 +1,35 @@
+# Produktivbetrieb auf einem Linux-Server mit Docker.
+# Caddy nimmt HTTPS-Anfragen von Cloudflare an und leitet sie an die App weiter.
+# Die App selbst ist von außen nicht erreichbar (kein veröffentlichter Port).
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      # Liest X-Forwarded-Proto/-For von Caddy, damit HTTPS-Weiterleitung und HSTS korrekt arbeiten
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+    expose:
+      - "8080"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # Cloudflare-Origin-Zertifikat, liegt nur auf dem Server (nie im Repo)
+      - /etc/octocon/certs:/certs:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    environment:
+      SITE_DOMAINS: ${SITE_DOMAINS:?SITE_DOMAINS in deploy/.env setzen}
+
+volumes:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,10 @@
+.git
+.vs
+.vscode
+bin
+obj
+deploy
+**/*.user
+Dockerfile
+.dockerignore
+README.md

@@ -8,7 +8,7 @@ Website der Convention **Octo'Con** (Cosplay, Pen & Paper, Gaming, Trading Card 
 - Razor Views, Bootstrap 5 und jQuery (lokal unter `wwwroot/lib`)
 - Eigenes Corporate Design in `wwwroot/css/site.css`
 - Noch keine Datenbank, Inhalte werden im Code gepflegt
-- Hosting und Auslieferung über Cloudflare
+- Betrieb als Docker-Container auf einem eigenen Linux-Server (EU), Cloudflare davor für DNS, CDN und Schutz
 
 ## Architektur
 
@@ -19,6 +19,7 @@ Website der Convention **Octo'Con** (Cosplay, Pen & Paper, Gaming, Trading Card 
 | `Models/` | View-Modelle (`EventInfo`, `Faq`, `Impressum`, `TicketshopPageModel`) |
 | `Data/SiteContent.cs` | Alle redaktionellen Inhalte an einer Stelle (Event, Ticketshop, FAQ, Impressum) |
 | `Views/` | Razor-Views, gemeinsames Layout in `Views/Shared/_Layout.cshtml` |
+| `Dockerfile`, `deploy/` | Container-Build, Docker Compose mit Caddy als HTTPS-Proxy, Beispiel-Konfiguration |
 | `wwwroot/` | Statische Dateien: CSS (`css/site.css`, `css/fonts.css`), JS, Schriften (`fonts/`), Bilder (`img/`), Bibliotheken (`lib/`) |
 
 Wichtige Punkte:
@@ -40,6 +41,29 @@ dotnet run --launch-profile https
 
 - HTTP: http://localhost:5292
 - HTTPS: https://localhost:7212 (Entwicklungszertifikat ggf. mit `dotnet dev-certs https --trust` einrichten)
+
+## Deployment (Produktion)
+
+Die Seite ist eine ASP.NET-Core-App und braucht einen Server mit .NET-Laufzeit. Cloudflare Workers/Pages können sie **nicht** ausführen (`npx wrangler deploy` scheitert mit „Could not detect a directory containing static files“). Cloudflare bleibt nur als DNS, CDN und Schutz davor.
+
+Aufbau: Browser → Cloudflare (Proxy) → Server: Caddy (Port 443, Cloudflare-Origin-Zertifikat) → App-Container (Port 8080, nicht öffentlich).
+
+Einmalige Einrichtung auf einem Linux-Server (z. B. Ubuntu 24.04 mit Docker Engine und Compose-Plugin):
+
+1. Repo klonen: `git clone https://github.com/sankontesso/OctoCon.git && cd OctoCon`
+2. `cp deploy/.env.example deploy/.env` und `SITE_DOMAINS` auf die echte Domain setzen.
+3. In Cloudflare unter *SSL/TLS → Origin Server* ein Origin-Zertifikat erstellen und auf dem Server als `/etc/octocon/certs/origin.pem` und `/etc/octocon/certs/origin-key.pem` ablegen (`chmod 600` für den Schlüssel). Nie ins Repo.
+4. In Cloudflare *SSL/TLS → Overview* den Modus **Full (strict)** wählen, unter DNS einen `A`-Eintrag (und ggf. `AAAA`) für Domain und `www` auf die Server-IP setzen, **Proxied** (orange Wolke).
+5. Firewall: nur 22 (SSH, am besten nur per Schlüssel), 80 und 443 öffnen. Optional 80/443 nur für die [Cloudflare-IP-Bereiche](https://www.cloudflare.com/ips/) zulassen.
+6. Starten: `docker compose -f deploy/compose.yaml up -d --build`
+
+Update nach einem Push:
+
+```bash
+cd OctoCon && git pull --ff-only && docker compose -f deploy/compose.yaml up -d --build
+```
+
+Lokal prüfen ohne Docker: `dotnet publish -c Release` und die DLL mit `ASPNETCORE_ENVIRONMENT=Production` starten.
 
 ## Arbeitsweise mit Git (Laptop und Desktop)
 
@@ -69,11 +93,13 @@ Bei lokalen Änderungen oder Konflikten erst klären, dann ziehen. Nichts verwer
 ## Entscheidungen
 
 - **17.12.2026:** Das Projekt bleibt bei ASP.NET Core MVC (.NET). Kein Neustart mit Next.js.
+- **17.12.2026:** Betrieb auf eigenem .NET-fähigem Server (Docker), Cloudflare nur davor (DNS/CDN/Schutz). Anbieter noch offen.
 - Eventabhängige Texte werden aus `EventInfo` abgeleitet statt fest codiert.
 
 ## Offene Aufgaben
 
-- [ ] Datenschutzerklärung juristisch prüfen lassen, AV-Vertrag (DPA) mit Cloudflare abschließen. Klären, ob Cloudflare nur Proxy/CDN vor einem eigenen Server ist (dann diesen Server ebenfalls aufnehmen).
+- [ ] Hosting-Anbieter festlegen und Server einrichten (siehe Deployment), danach Datenschutzerklärung um den Hoster ergänzen (Cloudflare nur noch als CDN/Proxy) und AV-Verträge mit Hoster und Cloudflare abschließen. Datenschutzerklärung juristisch prüfen lassen.
+- [ ] Cloudflare-Workers-Projekt mit `npx wrangler deploy` löschen bzw. vom Repo trennen
 - [ ] Ungenutzte Maskottchen-PNGs (`tako-cosplay`, `-gaming`, `-kunst`, `-pen-paper`, `-retro`) bei Bedarf ebenfalls als WebP umwandeln
 - [ ] Eigener Ticketshop (Kategorien, Kontingente, Checkout, Stripe/PayPal, PDF-Tickets mit QR, Einlass-Scanner)
 - [ ] Datenbank und CMS/Adminbereich mit Rollen und Rechten
