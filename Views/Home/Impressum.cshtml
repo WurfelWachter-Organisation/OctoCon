@@ -19,7 +19,8 @@
             <p>
                 @Model.Organizer.Name<br />
                 @Model.Organizer.Address<br />
-                <a href="mailto:@Model.Organizer.Email">@Model.Organizer.Email</a>
+                <a href="mailto:@Model.Organizer.Email">@Model.Organizer.Email</a><br />
+                Instagram: <a href="@Model.InstagramUrl" target="_blank" rel="noopener">@Model.InstagramHandle</a>
             </p>
         </div>
 
@@ -39,7 +40,7 @@
             <ul class="design-team-list justify-content-center">
                 @foreach (var member in Model.DesignTeam)
                 {
-                    <li>@member.FirstName &middot; @@@member.InstagramHandle</li>
+                    <li><a href="@member.InstagramUrl" target="_blank" rel="noopener" aria-label="@member.FirstName auf Instagram (@@@member.InstagramHandle)">@member.FirstName &middot; @@@member.InstagramHandle</a></li>
                 }
             </ul>
         </div>

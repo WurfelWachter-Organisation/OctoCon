@@ -13,6 +13,8 @@ public class EventInfo
     public string InstagramUrl { get; set; } = string.Empty;
     public IReadOnlyList<TopicItem> Topics { get; set; } = Array.Empty<TopicItem>();
     public IReadOnlyList<GalleryImage> Gallery { get; set; } = Array.Empty<GalleryImage>();
+    /// <summary>Instagram-Profil je Fotograf:in (Name wie in <see cref="GalleryImage.Photographer"/>); fehlt der Eintrag, wird nur der Name angezeigt.</summary>
+    public IReadOnlyDictionary<string, string> PhotographerLinks { get; set; } = new Dictionary<string, string>();
 
     public string DateDisplay => Date.ToString("dd.MM.yyyy");
 

@@ -95,8 +95,11 @@
         <h2 class="text-center" style="color:var(--purple-600);">Lageplan</h2>
         <p class="section-lead">So findest Du Dich in der Stadthalle Rheine zurecht &ndash; von der Cosplay Area bis zum TCG-Spielbereich.</p>
         <div class="lageplan-wrap">
-            <img src="~/img/lageplan.png" alt="Lageplan der Octo'Con in der Stadthalle Rheine mit Cosplay Area, Gaming, TCG-Spielbereich, Kunst, Bühne und Food-Ständen" />
+            <img src="~/img/lageplan.png" alt="Lageplan der Octo'Con 2026 in der Stadthalle Rheine mit Cosplay Area, Gaming, TCG-Spielbereich, Kunst, Bühne und Food-Ständen" />
         </div>
+        <p class="lageplan-note">
+                <strong>Hinweis:</strong> Das ist der Lageplan der Octo&rsquo;Con 2026. Für 2027 wird die Aufteilung leicht verändert sein &ndash; den aktuellen Plan findest Du hier rechtzeitig vor der Convention.
+        </p>
     </div>
 </section>
 
@@ -115,7 +118,26 @@
             }
         </div>
 
-        <p class="gallery-credit">Fotos der Octo&rsquo;Con 2026 von @string.Join(", ", Model.Gallery.Select(g => g.Photographer).Distinct()) 💜</p>
+        @{
+            var photographers = Model.Gallery.Select(g => g.Photographer).Distinct().ToList();
+        }
+        <p class="gallery-credit">
+            Fotos der Octo&rsquo;Con 2026 von
+            @for (var i = 0; i < photographers.Count; i++)
+            {
+                var name = photographers[i];
+                @(i == 0 ? "" : i == photographers.Count - 1 ? " & " : ", ")
+                if (Model.PhotographerLinks.TryGetValue(name, out var url))
+                {
+                    <a href="@url" target="_blank" rel="noopener">@name</a>
+                }
+                else
+                {
+                    @name
+                }
+            }
+            💜
+        </p>
 
         <dialog class="lightbox" aria-label="Foto in groß">
             <button type="button" class="lightbox-close" aria-label="Schließen">&times;</button>

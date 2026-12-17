@@ -63,6 +63,8 @@ Bei lokalen Änderungen oder Konflikten erst klären, dann ziehen. Nichts verwer
 - Bilder optimiert (Hero-Hintergrund 4,8 MB → 21 KB, Banner 3,9 MB → 76 KB, Maskottchen je ~350 KB → ~40 KB)
 - Startseite: Galerie mit 12 echten Fotos der Octo'Con 2026 samt Lightbox, Drohnen-Loop im Hero
 - Impressum: Kooperationspartner ist die Stadthalle Rheine (Heckhuis Event & Betriebs GmbH), Designteam Jenny und Katja
+- Instagram-Links: @octocongermany in Navigation, Footer, Startseite, Ticketshop und Impressum; Designteam (@brandorial, @_katsuco) und Fotografen (ericsmarkus, sanji.photography) verlinkt. Alle Profile am 17.12.2026 geprüft. Für Niklas Kobe ist kein Profil hinterlegt.
+- Lageplan zeigt den Stand 2026 mit Hinweis, dass er sich 2027 leicht ändert. Neuen Plan als `wwwroot/img/lageplan.png` ersetzen und den Hinweis in `Views/Home/Index.cshtml` anpassen.
 
 ## Entscheidungen
 

@@ -32,6 +32,11 @@ public static class SiteContent
             new() { Name = "Kunst", CloudColor = "lila" },
             new() { Name = "Shops", CloudColor = "gelb" }
         },
+        PhotographerLinks = new Dictionary<string, string>
+        {
+            [Photographers.EricsMarkus] = "https://www.instagram.com/ericsmarkus/",
+            [Photographers.Sanji] = "https://www.instagram.com/sanji.photography/"
+        },
         // Fotos der Octo'Con 2026. Nutzung mit den Fotografen abgestimmt (12/2026).
         Gallery = new List<GalleryImage>
         {
@@ -82,9 +87,11 @@ public static class SiteContent
             Address = "Humboldtplatz 10, 48429 Rheine",
             Email = "info@stadthalle-rheine.de"
         },
+        InstagramHandle = Event.InstagramHandle,
+        InstagramUrl = Event.InstagramUrl,
         DesignTeam = new List<DesignTeamMember>
         {
-            new() { FirstName = "Jenny", InstagramHandle = "Brandorial" },
+            new() { FirstName = "Jenny", InstagramHandle = "brandorial" },
             new() { FirstName = "Katja", InstagramHandle = "_katsuco" }
         }
     };
