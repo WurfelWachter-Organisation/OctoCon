@@ -54,15 +54,15 @@ public static class SiteContent
         },
         Partner = new ContactBlock
         {
-            Name = "Stadtkultur Rheine",
-            Address = "Klosterstraße 14, 48431 Rheine",
-            Email = "info@stadtkultur-rheine.de"
+            // Angaben laut Impressum stadthalle-rheine.de (Stand 12/2026)
+            Name = "Stadthalle Rheine (Heckhuis Event & Betriebs GmbH)",
+            Address = "Humboldtplatz 10, 48429 Rheine",
+            Email = "info@stadthalle-rheine.de"
         },
         DesignTeam = new List<DesignTeamMember>
         {
             new() { FirstName = "Jenny", InstagramHandle = "Brandorial" },
-            new() { FirstName = "Katja", InstagramHandle = "_katsuco" },
-            new() { FirstName = "Rika", InstagramHandle = "lordsnaxx" }
+            new() { FirstName = "Katja", InstagramHandle = "_katsuco" }
         }
     };
 
